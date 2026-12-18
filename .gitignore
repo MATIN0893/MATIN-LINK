@@ -1,0 +1,34 @@
+# Python environments and generated files
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+coverage.xml
+htmlcov/
+
+# Build and release outputs; publish ZIPs as release assets, not source files
+/build/
+/dist/
+/baseline-backup/
+
+# Local configuration and runtime data
+/.vscode/mcp.json
+.env
+.env.*
+settings.json
+remote.json
+/logs/
+/data/
+*.db
+*.sqlite
+*.sqlite3
+*.log
+*.tmp
+*.bak
+*.backup

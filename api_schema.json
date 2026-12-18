@@ -1,0 +1,333 @@
+﻿{
+    "openapi":  "3.1.0",
+    "info":  {
+                 "title":  "MATIN Desktop Commander",
+                 "version":  "0.1.0"
+             },
+    "paths":  {
+                  "/health":  {
+                                  "get":  {
+                                              "summary":  "Health",
+                                              "operationId":  "health_health_get",
+                                              "responses":  {
+                                                                "200":  {
+                                                                            "description":  "Successful Response",
+                                                                            "content":  {
+                                                                                            "application/json":  {
+                                                                                                                     "schema":  {
+                                                                                                                                    "additionalProperties":  true,
+                                                                                                                                    "type":  "object",
+                                                                                                                                    "title":  "Response Health Health Get"
+                                                                                                                                }
+                                                                                                                 }
+                                                                                        }
+                                                                        }
+                                                            }
+                                          }
+                              },
+                  "/tools":  {
+                                 "get":  {
+                                             "summary":  "Tools",
+                                             "operationId":  "tools_tools_get",
+                                             "parameters":  [
+                                                                {
+                                                                    "name":  "authorization",
+                                                                    "in":  "header",
+                                                                    "required":  false,
+                                                                    "schema":  {
+                                                                                   "anyOf":  [
+                                                                                                 {
+                                                                                                     "type":  "string"
+                                                                                                 },
+                                                                                                 {
+                                                                                                     "type":  "null"
+                                                                                                 }
+                                                                                             ],
+                                                                                   "title":  "Authorization"
+                                                                               }
+                                                                }
+                                                            ],
+                                             "responses":  {
+                                                               "200":  {
+                                                                           "description":  "Successful Response",
+                                                                           "content":  {
+                                                                                           "application/json":  {
+                                                                                                                    "schema":  {
+                                                                                                                                   "type":  "object",
+                                                                                                                                   "additionalProperties":  true,
+                                                                                                                                   "title":  "Response Tools Tools Get"
+                                                                                                                               }
+                                                                                                                }
+                                                                                       }
+                                                                       },
+                                                               "422":  {
+                                                                           "description":  "Validation Error",
+                                                                           "content":  {
+                                                                                           "application/json":  {
+                                                                                                                    "schema":  {
+                                                                                                                                   "$ref":  "#/components/schemas/HTTPValidationError"
+                                                                                                                               }
+                                                                                                                }
+                                                                                       }
+                                                                       }
+                                                           }
+                                         }
+                             },
+                  "/tools/{name}":  {
+                                        "post":  {
+                                                     "summary":  "Invoke",
+                                                     "operationId":  "invoke_tools__name__post",
+                                                     "parameters":  [
+                                                                        {
+                                                                            "name":  "name",
+                                                                            "in":  "path",
+                                                                            "required":  true,
+                                                                            "schema":  {
+                                                                                           "type":  "string",
+                                                                                           "title":  "Name"
+                                                                                       }
+                                                                        },
+                                                                        {
+                                                                            "name":  "authorization",
+                                                                            "in":  "header",
+                                                                            "required":  false,
+                                                                            "schema":  {
+                                                                                           "anyOf":  [
+                                                                                                         {
+                                                                                                             "type":  "string"
+                                                                                                         },
+                                                                                                         {
+                                                                                                             "type":  "null"
+                                                                                                         }
+                                                                                                     ],
+                                                                                           "title":  "Authorization"
+                                                                                       }
+                                                                        }
+                                                                    ],
+                                                     "requestBody":  {
+                                                                         "required":  true,
+                                                                         "content":  {
+                                                                                         "application/json":  {
+                                                                                                                  "schema":  {
+                                                                                                                                 "$ref":  "#/components/schemas/InvokeRequest"
+                                                                                                                             }
+                                                                                                              }
+                                                                                     }
+                                                                     },
+                                                     "responses":  {
+                                                                       "200":  {
+                                                                                   "description":  "Successful Response",
+                                                                                   "content":  {
+                                                                                                   "application/json":  {
+                                                                                                                            "schema":  {
+                                                                                                                                           "type":  "object",
+                                                                                                                                           "additionalProperties":  true,
+                                                                                                                                           "title":  "Response Invoke Tools  Name  Post"
+                                                                                                                                       }
+                                                                                                                        }
+                                                                                               }
+                                                                               },
+                                                                       "422":  {
+                                                                                   "description":  "Validation Error",
+                                                                                   "content":  {
+                                                                                                   "application/json":  {
+                                                                                                                            "schema":  {
+                                                                                                                                           "$ref":  "#/components/schemas/HTTPValidationError"
+                                                                                                                                       }
+                                                                                                                        }
+                                                                                               }
+                                                                               }
+                                                                   }
+                                                 }
+                                    },
+                  "/activity":  {
+                                    "get":  {
+                                                "summary":  "Activity",
+                                                "operationId":  "activity_activity_get",
+                                                "parameters":  [
+                                                                   {
+                                                                       "name":  "limit",
+                                                                       "in":  "query",
+                                                                       "required":  false,
+                                                                       "schema":  {
+                                                                                      "type":  "integer",
+                                                                                      "default":  100,
+                                                                                      "title":  "Limit"
+                                                                                  }
+                                                                   },
+                                                                   {
+                                                                       "name":  "authorization",
+                                                                       "in":  "header",
+                                                                       "required":  false,
+                                                                       "schema":  {
+                                                                                      "anyOf":  [
+                                                                                                    {
+                                                                                                        "type":  "string"
+                                                                                                    },
+                                                                                                    {
+                                                                                                        "type":  "null"
+                                                                                                    }
+                                                                                                ],
+                                                                                      "title":  "Authorization"
+                                                                                  }
+                                                                   }
+                                                               ],
+                                                "responses":  {
+                                                                  "200":  {
+                                                                              "description":  "Successful Response",
+                                                                              "content":  {
+                                                                                              "application/json":  {
+                                                                                                                       "schema":  {
+                                                                                                                                      "type":  "object",
+                                                                                                                                      "additionalProperties":  true,
+                                                                                                                                      "title":  "Response Activity Activity Get"
+                                                                                                                                  }
+                                                                                                                   }
+                                                                                          }
+                                                                          },
+                                                                  "422":  {
+                                                                              "description":  "Validation Error",
+                                                                              "content":  {
+                                                                                              "application/json":  {
+                                                                                                                       "schema":  {
+                                                                                                                                      "$ref":  "#/components/schemas/HTTPValidationError"
+                                                                                                                                  }
+                                                                                                                   }
+                                                                                          }
+                                                                          }
+                                                              }
+                                            }
+                                },
+                  "/mcp":  {
+                               "post":  {
+                                            "summary":  "Mcp",
+                                            "operationId":  "mcp_mcp_post",
+                                            "parameters":  [
+                                                               {
+                                                                   "name":  "authorization",
+                                                                   "in":  "header",
+                                                                   "required":  false,
+                                                                   "schema":  {
+                                                                                  "anyOf":  [
+                                                                                                {
+                                                                                                    "type":  "string"
+                                                                                                },
+                                                                                                {
+                                                                                                    "type":  "null"
+                                                                                                }
+                                                                                            ],
+                                                                                  "title":  "Authorization"
+                                                                              }
+                                                               }
+                                                           ],
+                                            "requestBody":  {
+                                                                "required":  true,
+                                                                "content":  {
+                                                                                "application/json":  {
+                                                                                                         "schema":  {
+                                                                                                                        "type":  "object",
+                                                                                                                        "additionalProperties":  true,
+                                                                                                                        "title":  "Message"
+                                                                                                                    }
+                                                                                                     }
+                                                                            }
+                                                            },
+                                            "responses":  {
+                                                              "200":  {
+                                                                          "description":  "Successful Response",
+                                                                          "content":  {
+                                                                                          "application/json":  {
+                                                                                                                   "schema":  {
+                                                                                                                                  "type":  "object",
+                                                                                                                                  "additionalProperties":  true,
+                                                                                                                                  "title":  "Response Mcp Mcp Post"
+                                                                                                                              }
+                                                                                                               }
+                                                                                      }
+                                                                      },
+                                                              "422":  {
+                                                                          "description":  "Validation Error",
+                                                                          "content":  {
+                                                                                          "application/json":  {
+                                                                                                                   "schema":  {
+                                                                                                                                  "$ref":  "#/components/schemas/HTTPValidationError"
+                                                                                                                              }
+                                                                                                               }
+                                                                                      }
+                                                                      }
+                                                          }
+                                        }
+                           }
+              },
+    "components":  {
+                       "schemas":  {
+                                       "HTTPValidationError":  {
+                                                                   "properties":  {
+                                                                                      "detail":  {
+                                                                                                     "items":  {
+                                                                                                                   "$ref":  "#/components/schemas/ValidationError"
+                                                                                                               },
+                                                                                                     "type":  "array",
+                                                                                                     "title":  "Detail"
+                                                                                                 }
+                                                                                  },
+                                                                   "type":  "object",
+                                                                   "title":  "HTTPValidationError"
+                                                               },
+                                       "InvokeRequest":  {
+                                                             "properties":  {
+                                                                                "arguments":  {
+                                                                                                  "additionalProperties":  true,
+                                                                                                  "type":  "object",
+                                                                                                  "title":  "Arguments",
+                                                                                                  "default":  {
+
+                                                                                                              }
+                                                                                              }
+                                                                            },
+                                                             "type":  "object",
+                                                             "title":  "InvokeRequest"
+                                                         },
+                                       "ValidationError":  {
+                                                               "properties":  {
+                                                                                  "loc":  {
+                                                                                              "items":  {
+                                                                                                            "anyOf":  [
+                                                                                                                          {
+                                                                                                                              "type":  "string"
+                                                                                                                          },
+                                                                                                                          {
+                                                                                                                              "type":  "integer"
+                                                                                                                          }
+                                                                                                                      ]
+                                                                                                        },
+                                                                                              "type":  "array",
+                                                                                              "title":  "Location"
+                                                                                          },
+                                                                                  "msg":  {
+                                                                                              "type":  "string",
+                                                                                              "title":  "Message"
+                                                                                          },
+                                                                                  "type":  {
+                                                                                               "type":  "string",
+                                                                                               "title":  "Error Type"
+                                                                                           },
+                                                                                  "input":  {
+                                                                                                "title":  "Input"
+                                                                                            },
+                                                                                  "ctx":  {
+                                                                                              "type":  "object",
+                                                                                              "title":  "Context"
+                                                                                          }
+                                                                              },
+                                                               "type":  "object",
+                                                               "required":  [
+                                                                                "loc",
+                                                                                "msg",
+                                                                                "type"
+                                                                            ],
+                                                               "title":  "ValidationError"
+                                                           }
+                                   }
+                   }
+}

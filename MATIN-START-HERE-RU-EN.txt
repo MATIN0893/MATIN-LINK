@@ -1,0 +1,84 @@
+MATIN DESKTOP
+LOCAL AI TOOLS GATEWAY
+Windows 10/11 - Quick start / Быстрый старт
+============================================================
+
+РУССКИЙ
+
+1. Скачайте официальный архив MATIN-Desktop-Commander-Portable.zip.
+2. Распакуйте архив целиком в любую доступную папку: на внутренний или
+   внешний диск, в OneDrive либо в другой каталог. Не разделяйте файлы пакета.
+3. Дважды щёлкните MATIN-LAUNCHER.bat. Запуск от администратора не нужен.
+   BAT определит своё расположение. В исходной папке он использует Python
+   3.12 и зависимости проекта; в переносимом пакете запускает готовый EXE.
+   Повторный экземпляр не запускается, если приложение уже работает.
+4. Запуск через PowerShell:
+
+   $launcher = Join-Path (Get-Location) 'MATIN-LAUNCHER.bat'
+   if (-not (Test-Path -LiteralPath $launcher -PathType Leaf)) {
+       throw 'MATIN-LAUNCHER.bat не найден в текущей папке.'
+   }
+   & $launcher
+
+   Откройте PowerShell именно в папке с BAT. Глобальная ExecutionPolicy
+   не изменяется.
+5. Подключение MCP:
+   - Для установленного приложения выберите в AI-клиенте транспорт
+     Streamable HTTP и адрес http://127.0.0.1:8765/mcp/streamable.
+   - Используйте локальный Bearer token через защищённое хранилище секретов
+     AI-клиента. Не помещайте токен в общий или открытый JSON-файл.
+   - Для исходного проекта с Python 3.12 и установленными зависимостями
+     MCP stdio-сервер запускается отдельной командой:
+     python -m matin_commander.mcp_server
+     Это команда MCP-сервера, а не MATIN-LAUNCHER.bat.
+6. Конфигурация находится в:
+   %LOCALAPPDATA%\MATIN DESKTOP COMMANDER
+   Файл settings.json содержит локальные настройки и API token; не публикуйте
+   и не отправляйте его. Удалённые учётные данные хранятся отдельно Windows.
+7. Проверка:
+   - Проверить локальный API можно командой:
+     Invoke-RestMethod -Uri 'http://127.0.0.1:8765/health'
+   - В MCP-разделе AI-клиента обновите список инструментов и убедитесь, что
+     доступны 35 MATIN MCP-инструментов. HTTP-транспорт требует Bearer token.
+
+
+ENGLISH
+
+1. Download the official MATIN-Desktop-Commander-Portable.zip archive.
+2. Extract the complete archive to any accessible folder: an internal or
+   external drive, OneDrive, or another directory. Keep the package files
+   together.
+3. Double-click MATIN-LAUNCHER.bat. Administrator rights are not required.
+   The BAT locates its own folder. In a source checkout it uses Python 3.12
+   and project dependencies; in the portable package it starts the packaged
+   EXE. It will not start a duplicate instance when the app is already running.
+4. To launch from PowerShell:
+
+   $launcher = Join-Path (Get-Location) 'MATIN-LAUNCHER.bat'
+   if (-not (Test-Path -LiteralPath $launcher -PathType Leaf)) {
+       throw 'MATIN-LAUNCHER.bat was not found in the current folder.'
+   }
+   & $launcher
+
+   Open PowerShell in the folder containing the BAT. The machine-wide
+   ExecutionPolicy is not changed.
+5. MCP connection:
+   - For the installed application, select Streamable HTTP in your AI client
+     and use http://127.0.0.1:8765/mcp/streamable.
+   - Supply the local Bearer token through the AI client's secure secret
+     storage. Do not put it in a shared or plaintext JSON file.
+   - For a source checkout with Python 3.12 and project dependencies installed,
+     start the MCP stdio server separately with:
+     python -m matin_commander.mcp_server
+     This starts the MCP server; it is not the MATIN-LAUNCHER.bat command.
+6. Configuration is stored in:
+   %LOCALAPPDATA%\MATIN DESKTOP COMMANDER
+   settings.json contains local settings and the API token; do not publish or
+   share it. Remote credentials are stored separately in Windows.
+7. Verify the connection:
+   - Check the local API with:
+     Invoke-RestMethod -Uri 'http://127.0.0.1:8765/health'
+   - Refresh the AI client's MCP tool list and confirm that all 35 MATIN tools
+     are available. The HTTP transport requires the Bearer token.
+
+MATIN DESKTOP - LOCAL AI TOOLS GATEWAY

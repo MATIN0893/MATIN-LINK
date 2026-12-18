@@ -1,0 +1,41 @@
+[build-system]
+requires = ["setuptools>=75", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "matin-desktop-commander"
+version = "0.1.0"
+description = "Local Windows tools gateway for AI agents"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+  "fastapi>=0.115,<1",
+  "uvicorn>=0.34,<1",
+  "pydantic>=2.10,<3",
+  "PySide6>=6.8,<7",
+  "psutil>=6.1,<7",
+  "mcp>=1.10,<2",
+  "websockets>=14,<16",
+  "keyring>=25,<26",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.3,<9",
+  "pytest-cov>=6,<7",
+  "httpx>=0.28,<1",
+  "pyinstaller>=6.12,<7",
+]
+
+[project.scripts]
+matin-commander = "matin_commander.app:main"
+matin-mcp = "matin_commander.mcp_server:main"
+matin-relay = "matin_commander.relay.cli:main"
+matin-mcp-tunnel = "matin_commander.remote.tunnel:main"
+matin-launcher = "matin_commander.launcher:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+addopts = "-ra"
+testpaths = ["tests"]

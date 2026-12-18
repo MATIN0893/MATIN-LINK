@@ -1,0 +1,33 @@
+MATIN DESKTOP - PowerShell launch
+=================================
+
+Open PowerShell in the folder containing MATIN-LAUNCHER.bat, then run:
+
+    $launcher = Join-Path (Get-Location) 'MATIN-LAUNCHER.bat'
+    if (-not (Test-Path -LiteralPath $launcher -PathType Leaf)) {
+        throw 'MATIN-LAUNCHER.bat was not found in the current folder.'
+    }
+    & $launcher
+
+The command uses the current folder and works with paths containing spaces.
+It does not require administrator rights or change ExecutionPolicy.
+
+IMPORTANT - Launcher and MCP stdio are different:
+
+MATIN-LAUNCHER.bat starts the interactive launcher or the installed desktop
+application. It is not an MCP stdio connection command.
+
+For an MCP-compatible AI client using a source checkout with Python 3.12 and
+project dependencies installed, the separate stdio server command is:
+
+    python -m matin_commander.mcp_server
+
+Configure that command as the client's MCP stdio server, with the project root
+as its working directory and the project's src folder on PYTHONPATH.
+
+Packaged applications can instead expose local Streamable HTTP at:
+
+    http://127.0.0.1:8765/mcp/streamable
+
+Use the client's secure credential store for the local Bearer token. Never put
+the token in this document, a shared command, or a plaintext client config.
