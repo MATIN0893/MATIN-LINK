@@ -50,11 +50,11 @@ tokens, audit databases, or remote credentials. The executable is built with
 PyInstaller as a one-file GUI application. See [INSTALLATION.md](INSTALLATION.md)
 for source setup, MCP client configuration, API health check, and uninstall.
 
-**Release status:** No public repository, pull request, or release has been
-created. The existing portable package predates the security changes described
-here and has not been rebuilt; do not publish or use it as the hardened build.
-The Inno Setup source exists, but a compiled Setup.exe is not included. The
-executable is not code-signed.
+**Release status:** The source repository is published on GitHub; no pull
+request or tagged GitHub Release has been created. The existing portable
+package predates the security changes described here and has not been rebuilt;
+do not publish or use it as the hardened build. The Inno Setup source exists,
+but a compiled Setup.exe is not included. The executable is not code-signed.
 
 ## Run from source
 
